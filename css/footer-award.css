@@ -1,35 +1,56 @@
-/* The nomination follows the footer links in reading and keyboard order. */
-.site-footer {
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, .8fr) minmax(0, .8fr) auto;
+/* Recognition follows the footer links in reading and keyboard order. */
+.site-footer:has(.footer-awards) {
+  grid-template-columns: minmax(200px, 1.4fr) minmax(120px, .7fr) minmax(130px, .7fr) minmax(370px, 1.9fr);
+  align-items: start;
+  gap: 32px 24px;
+  border-top-color: rgba(233, 200, 120, .28);
 }
-.footer-award {
+.site-footer .footer-awards {
   grid-column: -2 / -1;
-  place-self: center end;
   display: grid;
-  justify-items: center;
-  width: max-content;
-  max-width: 100%;
-  border-radius: 8px;
-  line-height: 1.35;
-  text-align: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  max-width: 444px;
+  min-width: 0;
+  margin: 0;
+  padding-top: 4px;
+  justify-self: end;
 }
-.footer-award img {
-  width: 132px;
+.footer-awards .footer-award {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.4;
+  border-radius: 8px;
+}
+.footer-awards .footer-award img {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 112px;
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
 }
-.footer-award-name {
+.footer-awards .footer-award-name {
   color: var(--text);
-  font-size: .875rem;
-  font-weight: 700;
-}
-.footer-award-status {
-  margin-top: 2px;
-  color: #e9c878;
   font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.footer-awards .footer-award-status {
+  margin-top: 3px;
+  color: #e9c878;
+  font-size: .75rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 .footer-award:hover .footer-award-name,
 .footer-award:focus-visible .footer-award-name {
@@ -37,104 +58,39 @@
   text-underline-offset: .2em;
 }
 .footer-award:focus-visible {
-  outline: 2px solid var(--aqua);
+  outline: 2px solid #e9c878;
   outline-offset: 5px;
 }
-@media (min-width: 641px) and (max-width: 900px) {
-  .site-footer { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; }
-  .site-footer .footer-brand { grid-column: span 2; }
-  .site-footer:has(.footer-brand) .footer-award { grid-row: 1 / span 2; }
-}
-@media (max-width: 640px) {
-  .site-footer {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
-  }
-  .site-footer .footer-brand,
-  .site-footer .footer-links:first-child,
-  .footer-award { grid-column: 1 / -1; }
-  .footer-award { justify-self: center; }
-  .footer-award img { width: 120px; }
-}
-
-/* Paired recognition: preserve the footer content and keep both badges equal. */
-.site-footer:has(.footer-awards) {
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr) minmax(0, .7fr) minmax(300px, 1fr);
-  align-items: start;
-  gap: 32px 28px;
-  border-top-color: rgba(233, 200, 120, .28);
-}
-.site-footer .footer-awards {
-  grid-column: -2 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
-  min-width: 0;
-  padding-top: 4px;
-}
-.footer-awards .footer-award {
-  display: flex;
-  flex: 0 1 138px;
-  flex-direction: column;
-  align-items: center;
-  width: 138px;
-  min-width: 0;
-  grid-column: auto;
-  gap: 0;
-}
-.footer-awards .footer-award img {
-  display: block;
-  flex-shrink: 0;
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  margin-bottom: 12px;
-}
-.footer-awards .footer-award-name {
-  font-size: .8125rem;
-  line-height: 1.45;
-}
-.footer-awards .footer-award-status {
-  font-size: .75rem;
-  line-height: 1.5;
-  margin-top: 3px;
-}
-.footer-awards .footer-award:focus-visible {
-  outline-color: #e9c878;
-}
 .site-footer:has(.footer-awards):not(:has(.footer-brand)) {
-  grid-template-columns: minmax(0, 1fr) minmax(300px, auto);
+  grid-template-columns: minmax(0, 1fr) minmax(370px, 1fr);
 }
-@media (min-width: 641px) and (max-width: 1100px) {
-  .site-footer:has(.footer-awards) {
+@media (max-width: 1200px) {
+  .site-footer:has(.footer-awards),
+  .site-footer:has(.footer-awards):not(:has(.footer-brand)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .site-footer:has(.footer-awards) .footer-brand { grid-column: 1 / -1; }
   .site-footer .footer-awards {
     grid-column: 1 / -1;
-    grid-row: auto;
-    justify-content: flex-start;
+    justify-self: center;
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 138px));
+    justify-content: center;
     padding-top: 24px;
     border-top: 1px solid rgba(233, 200, 120, .18);
   }
-  .site-footer:has(.footer-awards):not(:has(.footer-brand)) .footer-awards {
-    grid-column: 2;
-    padding-top: 4px;
-    border-top: 0;
-  }
+  .site-footer:has(.footer-awards):not(:has(.footer-brand)) .footer-links { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .site-footer:has(.footer-awards),
-  .site-footer:has(.footer-awards):not(:has(.footer-brand)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 16px;
-  }
+  .site-footer:has(.footer-awards):not(:has(.footer-brand)) { gap: 28px 16px; }
   .site-footer .footer-awards {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    gap: 24px 12px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(233, 200, 120, .18);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
+}
+@media (max-width: 380px) {
+  .footer-awards .footer-award-name { font-size: .6875rem; }
+  .footer-awards .footer-award-status { font-size: .6875rem; }
+  .site-footer .footer-awards { gap: 8px; }
 }
